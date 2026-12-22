@@ -1,7 +1,43 @@
 services:
   - type: web
-    name: ghost-swarm-node-3
+    name: ghost-swarm-right-one
     env: python
+    plan: free
+    region: oregon
     buildCommand: pip install -r requirements.txt
-    startCommand: python app.py
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /healthz
+    autoDeploy: true
+
+  - type: web
+    name: ghost-swarm-right-one-1
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /healthz
+    autoDeploy: true
+
+  - type: web
+    name: ghost-swarm-right-one-2
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT flask_app:app
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: GHOSTCORP_RESEARCH_ENABLED
+        value: "false"
+
+  - type: web
+    name: ghost-swarm-right-one-3
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /healthz
     autoDeploy: true

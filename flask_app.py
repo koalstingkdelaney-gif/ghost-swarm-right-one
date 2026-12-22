@@ -4,6 +4,7 @@ from bs4 import BeautifulSoup
 import urllib.parse
 import threading
 import time
+import os
 
 app = Flask(__name__)
 
@@ -62,7 +63,8 @@ def background_autonomous_worker():
         time.sleep(120)
 
 # Start background worker thread
-threading.Thread(target=background_autonomous_worker, daemon=True).start()
+if os.getenv("GHOSTCORP_RESEARCH_ENABLED", "false").strip().lower() in {"1", "true", "yes"}:
+    threading.Thread(target=background_autonomous_worker, daemon=True).start()
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -139,6 +141,10 @@ HTML_TEMPLATE = """
 </body>
 </html>
 """
+
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok", "research_enabled": os.getenv("GHOSTCORP_RESEARCH_ENABLED", "false").strip().lower() in {"1", "true", "yes"}})
 
 @app.route("/status")
 def status():

@@ -214,6 +214,10 @@ def index():
 def favicon():
     return "", 204
 
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok", "ai_configured": bool(os.getenv("GEMINI_API_KEY"))})
+
 @app.route("/api/health")
 def health():
     return jsonify({"status": "online", "memory_summary": memory.state["recent_summary"], "peers": memory.state.get("peer_nodes", [])})
@@ -236,4 +240,4 @@ def cluster_sync():
     return jsonify({"status": "failed"}), 400
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8000")) )
